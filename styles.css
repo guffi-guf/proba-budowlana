@@ -655,3 +655,5 @@ h1 em { color: #6f7d48; font-family: var(--serif); font-weight: 400; letter-spac
   .hero-description { display: none; }
 }
 @media (min-width: 901px) { .hero-description { max-width: 470px; } }
+/* Home (desktop): the pair sits midway between the end of the headline and the right edge */
+@media (min-width: 901px) { .hero-image-wrap::before { background-size: auto 88%; background-position: calc(70.5cqw - 90.8cqh) 100%; } }
