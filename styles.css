@@ -636,3 +636,22 @@ h1 em { color: #6f7d48; font-family: var(--serif); font-weight: 400; letter-spac
 .loc-map .dm-pin img { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) { .loc-map .leaflet-control-zoom { display: none; } .loc-map .leaflet-top.leaflet-right { top: 0; } }
 
+
+/* Home: pencil-sketch builders as the main image */
+.hero-image-wrap { container-type: size; background: #f3ece1; }
+.hero-image-wrap::before { content: ""; position: absolute; inset: 0; background: url("assets/home-sketch.jpg") no-repeat; background-size: auto 100%; background-position: 15.5cqh 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22cqh); mask-image: linear-gradient(90deg, transparent 0, #000 22cqh); }
+.hero-image-caption { color: #4a4d45; text-shadow: none; }
+.hero-copy h1 { font-size: clamp(54px, 5.6vw, 80px); max-width: 540px; }
+@media (max-width: 900px) {
+  .hero-image-wrap::before { background-size: auto 52%; background-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14cqh); mask-image: linear-gradient(180deg, transparent 0, #000 14cqh); }
+  .hero-copy h1 { font-size: clamp(44px, 12.4vw, 60px); }
+  .hero-image-caption { display: none; }
+}
+.hero-image-wrap::before { background-size: auto 93%; background-position: 11cqh 100%; }
+.hero-image-caption { display: none; }
+@media (max-width: 900px) {
+  .hero-image-wrap::before { background-size: auto 47%; background-position: 50% 100%; }
+  .hero-copy { top: 38%; }
+  .hero-description { display: none; }
+}
+@media (min-width: 901px) { .hero-description { max-width: 470px; } }
