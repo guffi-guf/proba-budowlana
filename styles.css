@@ -657,3 +657,7 @@ h1 em { color: #6f7d48; font-family: var(--serif); font-weight: 400; letter-spac
 @media (min-width: 901px) { .hero-description { max-width: 470px; } }
 /* Home (desktop): the pair sits midway between the end of the headline and the right edge */
 @media (min-width: 901px) { .hero-image-wrap::before { background-size: auto 88%; background-position: calc(70.5cqw - 90.8cqh) 100%; } }
+/* Home: translucent glass panel behind the headline, like the other pages */
+@media (min-width: 901px) {
+  .hero-copy { width: min(44.5%, 565px); padding: clamp(24px, 2.6vw, 38px); border: 1px solid rgba(255,255,255,.7); border-radius: 8px 8px 68px 8px; background: rgba(250,249,244,.46); box-shadow: 0 18px 60px rgba(27,32,24,.1); backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1); }
+}
