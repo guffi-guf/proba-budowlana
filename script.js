@@ -1,4 +1,12 @@
-const CONTACT_EMAIL = "dominika@dmrenovations.net"; // Enquiry form opens a prefilled email to this address.
+// The address is assembled in the browser so that it is never left in the page source for spam harvesters.
+const CONTACT_USER = "dominika";
+const CONTACT_DOMAIN = "dmrenovations.net";
+const CONTACT_EMAIL = CONTACT_USER + String.fromCharCode(64) + CONTACT_DOMAIN; // Enquiry form opens a prefilled email to this address.
+
+document.querySelectorAll("a.contact-mail").forEach((link) => {
+  link.href = "mailto:" + CONTACT_EMAIL;
+  link.textContent = CONTACT_EMAIL;
+});
 
 const tabs = Array.from(document.querySelectorAll('[role="tab"][data-view]'));
 const panels = Array.from(document.querySelectorAll("[data-panel]"));

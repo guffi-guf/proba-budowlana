@@ -47,7 +47,7 @@
       <li>Company: D&amp;M Renovations Ltd, registered in England and Wales</li>
       <li>Company number: <span class="fill">[company number]</span></li>
       <li>Registered office: <span class="fill">[registered office address]</span></li>
-      <li>Email: <a href="mailto:dominika@dmrenovations.net">dominika@dmrenovations.net</a></li>
+      <li>Email: <a class="contact-mail" href="#">dominika (at) dmrenovations.net</a></li>
     </ul>
 
     <h2>2. What information we collect</h2>
@@ -101,7 +101,7 @@
       <li>receive the information you gave us in a portable format, where it applies;</li>
       <li>withdraw consent at any time, where we rely on it.</li>
     </ul>
-    <p>To use any of these rights, email <a href="mailto:dominika@dmrenovations.net">dominika@dmrenovations.net</a>. We normally reply within one month.</p>
+    <p>To use any of these rights, email <a class="contact-mail" href="#">dominika (at) dmrenovations.net</a>. We normally reply within one month.</p>
 
     <h2>8. Keeping your information safe</h2>
     <p>This website is a simple static site with no accounts or passwords. We use secure hosting and restrict who can access the information we hold. No method of storage or transmission is completely secure, so we cannot guarantee absolute security.</p>
@@ -113,6 +113,11 @@
     <p>If we change how we use your information, we will update this page and the date at the top.</p>
   </main>
   <footer>© <span id="y">2026</span> D&amp;M Renovations Ltd</footer>
-  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();
+    var contactAddress = "dominika" + String.fromCharCode(64) + "dmrenovations.net";
+    document.querySelectorAll("a.contact-mail").forEach(function (link) {
+      link.href = "mailto:" + contactAddress;
+      link.textContent = contactAddress;
+    });</script>
 </body>
 </html>
