@@ -125,8 +125,8 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
         media.dataset.single = "true";
         $("pd-track").style.transform = "";
         $("pd-title").textContent = card.querySelector(".glass-title").textContent;
-        $("pd-desc").textContent = card.querySelector(".glass-desc").textContent;
-        $("pd-tags").innerHTML = card.querySelector(".glass-tags").innerHTML;
+        $("pd-desc").textContent = "";
+        $("pd-tags").innerHTML = "";
         dialog.showModal();
         return;
       }
