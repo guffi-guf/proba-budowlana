@@ -191,7 +191,7 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
     step = cw + gap; rowW = row.clientWidth; pad = (rowW - cw) / 2; range = (cards.length - 1) * step;
     track.style.paddingLeft = pad + "px";
     track.style.width = pad + cards.length * step + pad + "px";
-    if (!inited && cw > 0) { inited = true; target = cur = 2 * step; }
+    if (!inited && cw > 0) { inited = true; target = cur = Math.min(1, cards.length - 1) * step; }
   }
   function paint() {
     cards.forEach((card, i) => {
@@ -264,7 +264,7 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   window.addEventListener("resize", paint);
   const panel = document.getElementById("view-gallery");
   if (panel) {
-    new MutationObserver(() => { if (!panel.hidden) { const cw = cards[1]; if (touchMode() && cw && !row.dataset.centred) { row.dataset.centred = "1"; row.scrollLeft = cards[2].offsetLeft - (row.clientWidth - cards[2].offsetWidth) / 2; } setTimeout(paint, 50); } }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(() => { if (!panel.hidden) { const cw = cards[1]; if (touchMode() && cw && !row.dataset.centred) { row.dataset.centred = "1"; const mid = cards[Math.floor(cards.length / 2)]; row.scrollLeft = mid.offsetLeft - (row.clientWidth - mid.offsetWidth) / 2; } setTimeout(paint, 50); } }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   }
   setTimeout(paint, 300);
 })();
@@ -349,4 +349,37 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   new MutationObserver(show).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   window.addEventListener("resize", () => { if (map) { map.invalidateSize(); focus(); } });
   show();
+})();
+
+// Gallery: before & after cards play together, the line sweeping right to left, then the "before" fades back in.
+(() => {
+  const boxes = [...document.querySelectorAll(".glass-card .ba")];
+  const panel = document.getElementById("view-gallery");
+  const dialog = document.getElementById("project-dialog");
+  if (!boxes.length) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const HOLD = 1100, SWEEP = 3200, REST = 1800, FADE = 900, LOOP = HOLD + SWEEP + REST + FADE;
+  const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
+  let t0 = null;
+  function set(cut, bo) {
+    boxes.forEach((b) => {
+      b.style.setProperty("--cut", cut + "%");
+      b.style.setProperty("--cutpx", (b.clientWidth * cut / 100) + "px");
+      b.style.setProperty("--bo", bo);
+      b.style.setProperty("--lo", cut > 99.5 || cut < 0.5 ? 0 : 1);
+      b.dataset.side = cut < 50 || bo < 0.5 ? "after" : "before";
+    });
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!panel || panel.hidden || (dialog && dialog.open) || document.hidden) { t0 = null; return; }
+    if (still.matches) { set(50, 1); return; }
+    if (t0 === null) t0 = now;
+    const t = (now - t0) % LOOP;
+    if (t < HOLD) set(100, 1);
+    else if (t < HOLD + SWEEP) set(100 * (1 - ease((t - HOLD) / SWEEP)), 1);
+    else if (t < HOLD + SWEEP + REST) set(0, 1);
+    else set(100, ease((t - HOLD - SWEEP - REST) / FADE));
+  }
+  requestAnimationFrame(frame);
 })();

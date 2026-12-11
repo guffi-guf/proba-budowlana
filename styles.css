@@ -681,20 +681,16 @@ h1 em { color: #6f7d48; font-family: var(--serif); font-weight: 400; letter-spac
 .project-dialog.is-compare .pd-actions { margin: 0; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
 .project-dialog.is-compare .pd-actions .button { font-size: 13px; padding: 10px 14px; white-space: nowrap; }
 
-/* Gallery cards: before & after plays by itself on the card */
-@property --cut { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
-@keyframes ba-sweep { 0%, 14% { --cut: 100%; } 50%, 64% { --cut: 0%; } 100% { --cut: 100%; } }
-.ba { position: absolute; inset: 0; z-index: 0; --cut: 100%; animation: ba-sweep 8s cubic-bezier(.45,0,.55,1) infinite; }
-.glass-card:nth-child(2) .ba { animation-delay: -2.7s; } .glass-card:nth-child(3) .ba { animation-delay: -5.3s; }
+/* Gallery cards: before & after plays by itself on the card (driven by script.js, all cards in step) */
+.ba { position: absolute; inset: 0; z-index: 0; --cut: 100%; --bo: 1; }
 .ba i { position: absolute; inset: 0; background-image: var(--ba); background-repeat: no-repeat; background-size: cover; background-position: center; }
-.ba .ba-before { background-image: var(--bb); clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
-.ba-line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; transform: translateX(-1px); background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.4); }
-.ba-tag { position: absolute; top: 7cqw; padding: 1.6cqw 5cqw; border-radius: 99px; font-style: normal; font-size: max(9px, 6.4cqw); font-weight: 650; }
-.ba-l { left: 7cqw; background: rgba(39,42,37,.85); color: #fff; animation: ba-l 8s linear infinite; animation-delay: inherit; }
-.ba-r { right: 7cqw; background: #edf3df; color: #252a21; animation: ba-r 8s linear infinite; animation-delay: inherit; }
-@keyframes ba-l { 0%, 34% { opacity: 1; } 40%, 74% { opacity: 0; } 80%, 100% { opacity: 1; } }
-@keyframes ba-r { 0%, 20% { opacity: 0; } 26%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.ba .ba-before { background-image: var(--bb); clip-path: inset(0 calc(100% - var(--cut)) 0 0); opacity: var(--bo); }
+.ba-line { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; transform: translateX(calc(var(--cutpx, 9999px) - 1px)); background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.4); opacity: var(--lo, 1); }
+.ba-tag { position: absolute; top: 7cqw; padding: 1.6cqw 5cqw; border-radius: 99px; font-style: normal; font-size: max(9px, 6.4cqw); font-weight: 650; transition: opacity .35s; }
+.ba-l { left: 7cqw; background: rgba(39,42,37,.85); color: #fff; }
+.ba-r { right: 7cqw; background: #edf3df; color: #252a21; opacity: 0; }
+.ba[data-side="after"] .ba-l { opacity: 0; } .ba[data-side="after"] .ba-r { opacity: 1; }
 .glass-card[data-compare] .glass-face::before { z-index: 1; background: linear-gradient(180deg, transparent 62%, rgba(var(--t),.7) 100%); }
 .glass-card[data-compare] .glass-face::after { z-index: 1; }
 .glass-card[data-compare] .glass-info { z-index: 2; }
-@media (prefers-reduced-motion: reduce) { .ba, .ba-tag { animation: none; } .ba { --cut: 50%; } }
+@media (max-width: 900px) { .project-dialog::backdrop { backdrop-filter: none; background: rgba(14,19,15,.78); } }
