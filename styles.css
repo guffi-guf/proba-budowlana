@@ -694,3 +694,6 @@ h1 em { color: #6f7d48; font-family: var(--serif); font-weight: 400; letter-spac
 .glass-card[data-compare] .glass-face::after { z-index: 1; }
 .glass-card[data-compare] .glass-info { z-index: 2; }
 @media (max-width: 900px) { .project-dialog::backdrop { backdrop-filter: none; background: rgba(14,19,15,.78); } }
+
+/* Arrow icon (SVG, so phones do not swap it for an emoji) */
+.ico-arrow { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; flex: none; }
