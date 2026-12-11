@@ -117,6 +117,19 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   document.querySelectorAll(".glass-card").forEach((card) => {
     card.addEventListener("click", () => {
       const first = card.querySelector(".glass-src");
+      dialog.classList.toggle("is-compare", !!card.dataset.compare);
+      if (card.dataset.compare) {
+        photos = [];
+        $("pd-track").innerHTML = `<iframe src="${card.dataset.compare}" title="${card.querySelector(".glass-title").textContent}: before and after comparison"></iframe>`;
+        $("pd-thumbs").innerHTML = "";
+        media.dataset.single = "true";
+        $("pd-track").style.transform = "";
+        $("pd-title").textContent = card.querySelector(".glass-title").textContent;
+        $("pd-desc").textContent = card.querySelector(".glass-desc").textContent;
+        $("pd-tags").innerHTML = card.querySelector(".glass-tags").innerHTML;
+        dialog.showModal();
+        return;
+      }
       photos = card.dataset.images ? card.dataset.images.split("|") : [first.getAttribute("src")];
       $("pd-track").innerHTML = photos.map((src) => `<img src="${src}" alt="${first.alt}" />`).join("");
       $("pd-thumbs").innerHTML = photos.length > 1 ? photos.map((src, n) => `<button type="button" style="background-image:url('${src}')" aria-label="Show photo ${n + 1}"></button>`).join("") : "";
@@ -136,6 +149,7 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   media.addEventListener("pointerdown", (e) => { startX = e.clientX; });
   media.addEventListener("pointerup", (e) => { if (startX !== null && Math.abs(e.clientX - startX) > 40) show(index + (e.clientX < startX ? 1 : -1)); startX = null; });
   $("pd-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => { if (dialog.classList.contains("is-compare")) $("pd-track").innerHTML = ""; });
   $("pd-quote").addEventListener("click", () => { dialog.close(); activateView("contact"); });
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 })();

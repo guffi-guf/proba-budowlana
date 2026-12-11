@@ -669,3 +669,10 @@ h1 em { color: #6f7d48; font-family: var(--serif); font-weight: 400; letter-spac
 
 /* Contact: two details (location, email) now that the phone row is gone */
 .contact-details { grid-template-columns: 1fr 1.6fr; }
+
+/* Gallery: before & after projects open the comparison slider in the project dialog */
+.project-dialog.is-compare { width: min(1030px, calc(100vw - 28px)); }
+.project-dialog.is-compare .pd-image { height: min(clamp(580px, 85svh, 820px), calc(100svh - 230px)); aspect-ratio: auto; background: #f6f4ee; }
+.project-dialog.is-compare .pd-track { height: 100%; transform: none !important; }
+.project-dialog.is-compare .pd-track iframe { display: block; flex: 0 0 100%; width: 100%; height: 100%; border: 0; }
+@media (max-width: 700px) { .project-dialog.is-compare .pd-image { height: min(calc(100svh - 110px), 700px); } }
