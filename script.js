@@ -209,7 +209,7 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   }
   function loop() {
     if (!row.classList.contains("is-carousel")) { running = false; return; }
-    cur += (target - cur) * (still.matches ? 1 : 0.09);
+    cur += (target - cur) * (still.matches ? 1 : 0.055);
     if (Math.abs(target - cur) < 0.2) cur = target;
     paint();
     requestAnimationFrame(loop);
