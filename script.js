@@ -373,7 +373,6 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   function frame(now) {
     requestAnimationFrame(frame);
     if (!panel || panel.hidden || (dialog && dialog.open) || document.hidden) { t0 = null; return; }
-    if (still.matches) { set(50, 1); return; }
     if (t0 === null) t0 = now;
     const t = (now - t0) % LOOP;
     if (t < HOLD) set(100, 1);
