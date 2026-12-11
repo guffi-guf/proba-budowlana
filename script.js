@@ -120,7 +120,7 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
       dialog.classList.toggle("is-compare", !!card.dataset.compare);
       if (card.dataset.compare) {
         photos = [];
-        $("pd-track").innerHTML = `<iframe src="${card.dataset.compare}" title="${card.querySelector(".glass-title").textContent}: before and after comparison"></iframe>`;
+        $("pd-track").innerHTML = `<iframe src="${card.dataset.compare}?embed" title="${card.querySelector(".glass-title").textContent}: before and after comparison"></iframe>`;
         $("pd-thumbs").innerHTML = "";
         media.dataset.single = "true";
         $("pd-track").style.transform = "";
